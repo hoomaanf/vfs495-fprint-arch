@@ -1,0 +1,32 @@
+pkgbase = vfs495-fprint
+	pkgdesc = Fingerprint login (fprintd) for the Validity VFS495 (138a:003f) swipe reader in older HP laptops
+	pkgver = 0.1.5
+	pkgrel = 1
+	url = https://github.com/saifulmd0/vfs495-linux
+	install = vfs495-fprint.install
+	arch = x86_64
+	license = MIT
+	license = LicenseRef-HP-proprietary
+	makedepends = git
+	makedepends = gcc
+	makedepends = 7zip
+	depends = fprintd
+	depends = libfprint
+	depends = gdb
+	depends = python
+	depends = python-dbus
+	depends = python-gobject
+	depends = libusb-compat
+	noextract = sp84530.tar
+	options = !strip
+	options = !debug
+	source = vfs495-fprint::git+https://github.com/saifulmd0/vfs495-linux.git#commit=18a2f4d3e372d0e545068e59063f4b395aee964b
+	source = sp84530.tar::https://ftp.hp.com/pub/softpaq/sp84501-85000/sp84530.tar
+	source = vfs495-bridge.service
+	source = fprintd-vfs495.conf
+	sha256sums = SKIP
+	sha256sums = dc9128f965532dd0140d9bcf662ef7a4180ba5fd182c5f8056119c0e967c0364
+	sha256sums = c2d80fa34af9b596c4507b7cba0849007f0c80bff762fcebdeda78e8772d1630
+	sha256sums = 84ae7bacb55a8aeb7a5bdfadcc1dba962f4a4e501445f6e4051f471823386ad6
+
+pkgname = vfs495-fprint

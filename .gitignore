@@ -1,0 +1,10 @@
+src/
+pkg/
+*.pkg.tar*
+*.tar
+*.rpm
+*.cpio
+validity-sensor*
+/vfs495-fprint/
+/vfs495-fprint/
+/vfs495-fprint/

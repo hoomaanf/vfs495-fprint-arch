@@ -1,0 +1,26 @@
+post_install() {
+  cat <<'MSG'
+==> vfs495-fprint installed. Nothing is enabled and no PAM file was touched.
+    1. sudo systemctl daemon-reload && sudo systemctl restart fprintd
+    2. sudo systemctl enable --now vfs495-bridge
+    3. fprintd-enroll      (wait ~2 s after the prompt, then one steady swipe)
+    4. Add pam_fprintd to the PAM files YOU want (sudo, login, ...):
+       see /usr/share/doc/vfs495-fprint/README.md
+MSG
+}
+
+post_upgrade() {
+  echo "==> vfs495-fprint upgraded: sudo systemctl daemon-reload && sudo systemctl restart fprintd vfs495-bridge"
+}
+
+pre_remove() {
+  echo "==> Stop the service first if it runs: sudo systemctl disable --now vfs495-bridge"
+}
+
+post_remove() {
+  cat <<'MSG'
+==> vfs495-fprint removed. Remove the pam_fprintd lines you added to /etc/pam.d/*
+    only if you no longer want fingerprint prompts; they are harmless if left.
+    Enrolled prints stay in /var/lib/fprint (fprintd-delete $USER removes them).
+MSG
+}
